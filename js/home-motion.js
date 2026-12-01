@@ -66,7 +66,8 @@
   document.querySelectorAll('.toolkit > li').forEach((element, index) => {
     reveal(element, { duration: 400, delay: 400 + index * 70, offset: 0 });
   });
-  document.querySelectorAll('main h2, .site-footer h2').forEach((element) => reveal(element));
+  const headingSelector = document.querySelector('#hero-title') ? 'main h2, .site-footer h2' : '.site-footer h2';
+  document.querySelectorAll(headingSelector).forEach((element) => reveal(element));
   observePending();
 
   function showAll() {

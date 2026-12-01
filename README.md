@@ -17,3 +17,10 @@ Edit `templates/project-case.html` to change the shared layout. Each file in
 Keep the named slot markers when editing. Run `node scripts/build-projects.mjs`
 to refresh the static pages in `projects/` for local preview. GitHub Actions
 generates them directly into the published site on every deployment.
+
+## Shared footer
+
+Edit `templates/site-footer.html` and `css/workroom-footer.css` to update the
+footer across Home, Projects, all case pages and 404. Run
+`node scripts/build-projects.mjs` to regenerate the pages. The Pages deployment
+runs the same step, including root-page footer synchronization.

@@ -1,12 +1,13 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderFooter, syncRootFooters } from './build-footers.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sources = join(root, 'templates/cases');
 const output = resolve(process.argv[2] ?? join(root, 'projects'));
 const readHtml = async path => (await readFile(path, 'utf8')).replaceAll('\r\n', '\n');
-const layout = (await readHtml(join(root, 'templates/project-case.html'))).trimEnd();
+const layout = (await readHtml(join(root, 'templates/project-case.html'))).trimEnd().replace('{{siteFooter}}', renderFooter('../index.html'));
 
 function splitOnce(text, marker, file) {
   const parts = text.split(marker);
@@ -31,4 +32,5 @@ for (const file of (await readdir(sources)).filter(name => name.endsWith('.html'
 if (!pages.length) throw new Error('No project case sources found');
 await mkdir(output, { recursive: true });
 for (const [file, html] of pages) await writeFile(join(output, file), html);
+await syncRootFooters(dirname(output));
 console.log(`Generated ${pages.length} project pages`);
