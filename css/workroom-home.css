@@ -413,6 +413,35 @@ h3 { font-size: var(--h3); line-height: var(--h3-line); font-weight: 500; }
   .hero-stats div { flex-direction: column-reverse; align-items: end; gap: 3px; padding-block: 0 10px; border-block-start: 0; border-block-end: 1px solid var(--rule); }
 }
 
+/* Keep the desktop composition while fitting the first screen to its height. */
+@media (min-width: 1024px) {
+  .hero {
+    --hero-header-size: 76px;
+    --hero-toolkit-size: clamp(64px, 10svh, 88px);
+    --hero-stage-size: calc(100svh - var(--hero-header-size) - var(--hero-toolkit-size));
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) auto;
+    min-block-size: calc(100svh - var(--hero-header-size));
+  }
+
+  .hero-grid { min-block-size: 0; }
+  .hero-copy {
+    padding-block: clamp(12px, calc(50svh - 330px), 112px) clamp(12px, calc(20svh - 128px), 54px);
+  }
+  .hero-copy p {
+    margin-block: clamp(14px, 3svh, 26px) clamp(14px, 3svh, 24px);
+  }
+  .ribbon-crop {
+    inline-size: min(110%, 590px, calc(max(180px, var(--hero-stage-size) - 24px) * .952381));
+  }
+  .hero-stats { margin-block-start: clamp(20px, calc(35svh - 160px), 134px); }
+  .toolkit-row { min-block-size: var(--hero-toolkit-size); }
+}
+
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 540px) {
+  .hero { --hero-header-size: 58px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
