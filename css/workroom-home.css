@@ -216,7 +216,7 @@ h3 { font-size: var(--h3); line-height: var(--h3-line); font-weight: 500; }
 
 .toolkit li { min-inline-size: 0; }
 .toolkit img { inline-size: auto; block-size: min(27px, 3.5vw); filter: grayscale(1); mix-blend-mode: multiply; }
-.toolkit-webflow { font: italic 500 clamp(19px, 2vw, 26px)/1 var(--sans); letter-spacing: -.055em; }
+.toolkit .toolkit-webflow img { filter: none; mix-blend-mode: normal; }
 
 .section { padding-block: var(--section-space); }
 .section-dark { color: var(--white); background: var(--dark); }
@@ -362,7 +362,6 @@ h3 { font-size: var(--h3); line-height: var(--h3-line); font-weight: 500; }
   .toolkit-row { grid-template-columns: 1fr; gap: 13px; padding-block: 15px 20px; }
   .toolkit { justify-items: start; column-gap: 13px; }
   .toolkit img { block-size: auto; max-block-size: 22px; }
-  .toolkit-webflow { font-size: 20px; }
   .section-heading-projects { margin-block-end: 24px; }
   .project-grid { grid-template-columns: 1fr; gap: 28px; }
   .project-meta { padding-block: 12px; }
