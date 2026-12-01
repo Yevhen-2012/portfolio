@@ -340,25 +340,25 @@ h3 { font-size: var(--h3); line-height: var(--h3-line); font-weight: 500; }
 .faq-list [data-animated-faq] summary:focus-visible { outline-offset: -3px; }
 .faq-list [data-animated-faq] summary::after { display: none; }
 .faq-answer { display: flow-root; }
-.faq-toggle { position: relative; flex: 0 0 15px; block-size: 15px; }
+.faq-toggle { position: relative; flex: 0 0 15px; block-size: 21px; font-size: 21px; line-height: 1; text-align: center; }
 .faq-toggle::before, .faq-toggle::after {
-  content: "";
   position: absolute;
   inset: 0;
-  margin: auto;
-  inline-size: 13px;
-  block-size: 2px;
-  background: currentColor;
+  transition: opacity 180ms ease, transform 280ms cubic-bezier(.22, 1, .36, 1);
 }
+.faq-toggle::before { content: "+"; }
 .faq-toggle::after {
-  transform: rotate(90deg);
-  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  content: "−";
+  opacity: 0;
+  transform: rotate(-90deg);
 }
-[data-animated-faq][open] .faq-toggle::after { transform: rotate(90deg) scaleX(0); }
-[data-animated-faq][data-expanded="false"] .faq-toggle::after { transform: rotate(90deg); }
+[data-animated-faq][open] .faq-toggle::before { opacity: 0; transform: rotate(90deg); }
+[data-animated-faq][open] .faq-toggle::after { opacity: 1; transform: rotate(0); }
+[data-animated-faq][data-expanded="false"] .faq-toggle::before { opacity: 1; transform: rotate(0); }
+[data-animated-faq][data-expanded="false"] .faq-toggle::after { opacity: 0; transform: rotate(-90deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq-list [data-animated-faq] summary, .faq-toggle::after { transition: none; }
+  .faq-list [data-animated-faq] summary, .faq-toggle::before, .faq-toggle::after { transition: none; }
   .faq-list [data-animated-faq] summary:active { transform: none; }
 }
 
