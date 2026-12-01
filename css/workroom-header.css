@@ -88,6 +88,17 @@
   100% { transform: translateX(0); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .header-row {
+    animation: header-enter 450ms cubic-bezier(.165, .84, .44, 1) both;
+  }
+}
+
+@keyframes header-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 767px) {
   .site-header {
     --header-text: var(--type-nav, 12px)/var(--type-nav-line, 18px) "Inter Display", sans-serif;
