@@ -16,7 +16,7 @@
   gap: 22px;
   padding-block-end: clamp(34px, 5vw, 76px);
 }
-.site-footer h2 {
+.site-footer .footer-main h2 {
   margin: 0;
   color: inherit;
   font: 400 var(--type-h2)/var(--type-h2-line) var(--type-display);
