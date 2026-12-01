@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const sources = join(root, 'templates/cases');
 const output = resolve(process.argv[2] ?? join(root, 'projects'));
 const readHtml = async path => (await readFile(path, 'utf8')).replaceAll('\r\n', '\n');
-const layout = (await readHtml(join(root, 'templates/project-case.html'))).trimEnd().replace('{{siteFooter}}', renderFooter('../index.html'));
+const layout = (await readHtml(join(root, 'templates/project-case.html'))).trimEnd().replace('{{siteFooter}}', renderFooter('../index.html', 'light'));
 
 function splitOnce(text, marker, file) {
   const parts = text.split(marker);

@@ -1,10 +1,18 @@
 /* One footer presentation for Home, Projects, cases and the error page. */
 .site-footer {
+  --footer-ink: #fdfbf8;
+  --footer-background: #161513;
+  --footer-rule: #47413a;
   box-sizing: border-box;
   padding-block: clamp(72px, 7.3vw, 116px) 24px;
-  color: #fdfbf8;
-  background: #161513;
+  color: var(--footer-ink);
+  background: var(--footer-background);
   font: 400 var(--type-body)/var(--type-body-line) var(--type-sans);
+}
+.site-footer-light {
+  --footer-ink: #151412;
+  --footer-background: #fdfbf8;
+  --footer-rule: #ddd5ca;
 }
 .site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
 .site-footer a { color: inherit; text-decoration: none; }
@@ -30,7 +38,7 @@
   justify-content: space-between;
   gap: 20px;
   padding-block-start: 18px;
-  border-block-start: 1px solid #47413a;
+  border-block-start: 1px solid var(--footer-rule);
 }
 .site-footer .wordmark {
   inline-size: fit-content;

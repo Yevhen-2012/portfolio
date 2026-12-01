@@ -24,3 +24,7 @@ Edit `templates/site-footer.html` and `css/workroom-footer.css` to update the
 footer across Home, Projects, all case pages and 404. Run
 `node scripts/build-projects.mjs` to regenerate the pages. The Pages deployment
 runs the same step, including root-page footer synchronization.
+
+Home uses the dark footer after its light FAQ section. Projects, all case pages
+and 404 use the light footer after their dark closing section. The theme is
+selected in the build scripts; layout and typography stay shared.
