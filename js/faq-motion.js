@@ -1,4 +1,4 @@
-// Enhance only the FAQ explicitly marked on Home; native details remain the fallback.
+// Enhance the marked FAQ items on Home; native details remain the fallback.
 document.querySelectorAll('[data-animated-faq]').forEach((details) => {
   const summary = details.querySelector('summary');
   const answer = details.querySelector('.faq-answer');
