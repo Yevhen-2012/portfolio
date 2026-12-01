@@ -20,7 +20,7 @@
   <link href="images/webclip.png" rel="icon" type="image/png" sizes="512x512">
   <link rel="canonical" href="https://Yevhen-2012.github.io/portfolio/">
   <meta property="og:url" content="https://Yevhen-2012.github.io/portfolio/">
-  <link href="css/workroom-home.css?v=webflow-toolkit-1" rel="stylesheet">
+  <link href="css/workroom-home.css?v=faq-motion-1" rel="stylesheet">
   <link href="css/workroom-header.css?v=site-type-1" rel="stylesheet">
   <link href="css/workroom-layout.css" rel="stylesheet">
   <link href="css/text-link.css" rel="stylesheet">
@@ -151,9 +151,9 @@
       <div class="frame editorial-grid">
         <h2 id="faq-title">Frequently asked questions</h2>
         <div class="faq-list">
-          <details>
-            <summary>What services do you provide?</summary>
-            <p>I build responsive Webflow websites, develop CMS and e-commerce solutions, and use custom code to add functionality and motion.</p>
+          <details data-animated-faq>
+            <summary>What services do you provide?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>I build responsive Webflow websites, develop CMS and e-commerce solutions, and use custom code to add functionality and motion.</p></div>
           </details>
           <details>
             <summary>Can you work from a Figma design?</summary>
@@ -184,5 +184,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/faq-motion.js" defer></script>
 </body>
 </html>
